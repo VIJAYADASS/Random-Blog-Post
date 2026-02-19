@@ -1,5 +1,5 @@
 import RandomBlog from "./Components/RandomBlog"
-import './index.css'
+
 
 
 function App() {

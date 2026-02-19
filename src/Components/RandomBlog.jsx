@@ -1,21 +1,22 @@
 import React, { useEffect, useState } from 'react'
 
 function RandomBlog() {
-    const [blog, setBlog] = useState("")
-    const [loading, setLoading] = useState("")
+    const [blog, setBlog] = useState(null)
+    const [loading, setLoading] = useState(false)
 
     const fetchBlog = async () => {
-        setLoading(true);
-
         try {
-            const res = await fetch("https://jsonfakery.com/blogs/random");
-            const data = res.json;
-            setBlog(data)
-        } catch (err) {
-            console.log(err, "Error fetching blog")
-        }
+            setLoading(true);
 
-        setLoading(false);
+            const res = await fetch("https://jsonfakery.com/blogs/random");
+            const data = await res.json();   
+            setBlog(data);
+
+        } catch (err) {
+            console.log("Error:", err);
+        } finally {
+            setLoading(false);
+        }
     };
 
     useEffect(() => {
@@ -27,8 +28,8 @@ function RandomBlog() {
     }, []);
 
     return (
-        <div className='min-h-screen bg-orange-50 flex justify-center items-center p-4'>
-            <div className='max-w-2xl w-full rounded-xl shadow-lg overflow-hidden'>
+        <div className='min-h-screen bg-orange-100 flex justify-center items-center p-4'>
+            <div className='max-w-2xl w-full bg-slate-100 rounded-xl shadow-lg overflow-hidden'>
                 
                 <div className='m-2 p-3'>
                     <h1 className="text-3xl font-serif font-bold text-orange-900 ">The Random Post</h1>
@@ -70,7 +71,7 @@ function RandomBlog() {
 
                     <button
                         onClick={fetchBlog}
-                        className="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700"
+                        className="bg-orange-400 text-white font-semibold px-4 py-2 rounded hover:bg-orange-500"
                     >
                         Load Another Blog
                     </button>
