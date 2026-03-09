@@ -11,7 +11,7 @@ const productsList = [
   "Headphones"
 ];
 
-function App() {
+function ProductDash() {
 
   const [count, setCount] = useState(0);
   const [search, setSearch] = useState("");
@@ -67,4 +67,4 @@ function App() {
   );
 }
 
-export default App;
+export default ProductDash;

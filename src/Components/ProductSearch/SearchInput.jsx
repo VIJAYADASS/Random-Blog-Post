@@ -13,6 +13,7 @@ const SearchInput = forwardRef(({ onSearch }, ref) => {
   return (
     <input
       ref={inputRef}
+      placeholder="Search the product"
       onChange={(e) => onSearch(e.target.value)}
     />
   );
